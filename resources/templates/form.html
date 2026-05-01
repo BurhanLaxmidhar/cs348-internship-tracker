@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Form</title>
+</head>
+<body>
+
+<h1 th:text="${editApp.id == 0} ? 'Add Application' : 'Edit Application'">Application Form</h1>
+
+<form action="/save" method="post" th:object="${editApp}">
+
+    <!-- Hidden ID field — REQUIRED for edits so JPA updates instead of inserting -->
+    <input type="hidden" th:field="*{id}" />
+
+    <!-- Company dropdown — populated dynamically from the database (Stage 2c) -->
+    Company:
+    <select name="companyId" required>
+        <option value="">-- Select a Company --</option>
+        <option th:each="c : ${companies}"
+                th:value="${c.id}"
+                th:text="${c.name}"
+                th:selected="${selectedCompanyId != null and selectedCompanyId == c.id}">
+        </option>
+    </select>
+    <br>
+
+    Position: <input type="text" th:field="*{position}" required /><br>
+
+    Status:
+    <select th:field="*{status}" required>
+        <option value="">-- Select Status --</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Offer">Offer</option>
+    </select>
+    <br>
+    Date Applied: <input type="date" name="dateApplied" th:value="${dateAppliedStr}" required /><br>
+    Expected Salary ($): <input type="number" th:field="*{salary}" min="0" /><br>
+
+    <br>
+    <button type="submit">Save</button>
+    <a href="/">Cancel</a>
+
+</form>
+</body>
+</body>
+</html>

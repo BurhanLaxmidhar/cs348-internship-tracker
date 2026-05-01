@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Report</title>
+</head>
+<body>
+
+<h1>Application Report</h1>
+<a href="/">← Back to Home</a>
+
+<br><br>
+
+<!-- action="/report" is required for the POST to hit the right endpoint -->
+<form action="/report" method="post">
+
+    Status:
+    <select name="status">
+        <option value="ALL">All Statuses</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Offer">Offer</option>
+    </select>
+
+    &nbsp;
+
+    <!-- Company dropdown — built dynamically from DB (Stage 2c) -->
+    Company:
+    <select name="companyId">
+        <option value="">All Companies</option>
+        <option th:each="c : ${companies}"
+                th:value="${c.id}"
+                th:text="${c.name}">
+        </option>
+    </select>
+
+    &nbsp;
+
+    Start Date: <input type="date" name="startDate" required />
+    End Date:   <input type="date" name="endDate"   required />
+
+    &nbsp;
+    <button type="submit">Generate Report</button>
+
+</form>
+
+<!-- Results section — only shown after the form is submitted -->
+<div th:if="${results != null}">
+
+    <hr>
+    <h2>Results</h2>
+    <p>Total Applications: <strong th:text="${total}"></strong></p>
+    <p>Average Salary: <strong>$<span th:text="${avgSalary}"></span></strong></p>
+
+    <table border="1" cellpadding="6" th:if="${!#lists.isEmpty(results)}">
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Date Applied</th>
+                <th>Salary ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${results}">
+                <td th:text="${r.company != null} ? ${r.company.name} : 'N/A'"></td>
+                <td th:text="${r.position}"></td>
+                <td th:text="${r.status}"></td>
+                <td th:text="${r.dateApplied}"></td>
+                <td th:text="${r.salary}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(results)}">No applications match the selected filters.</p>
+
+</div>
+
+</body>
+</html>

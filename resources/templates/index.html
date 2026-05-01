@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Internship Tracker</title>
+</head>
+<body>
+
+<h1>My Applications</h1>
+
+<a href="/new">+ Add New Application</a> |
+<a href="/report">View Report</a>
+
+<br><br>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Position</th>
+            <th>Status</th>
+            <th>Date Applied</th>
+            <th>Salary ($)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="app : ${applications}">
+            <!-- company.name comes from the joined Company entity -->
+            <td th:text="${app.company != null} ? ${app.company.name} : 'N/A'"></td>
+            <td th:text="${app.position}"></td>
+            <td th:text="${app.status}"></td>
+            <td th:text="${app.dateApplied}"></td>
+            <td th:text="${app.salary}"></td>
+            <td>
+                <a th:href="@{'/edit/' + ${app.id}}">Edit</a> |
+                <a th:href="@{'/delete/' + ${app.id}}"
+                   onclick="return confirm('Delete this application?')">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(applications)}">
+            <td colspan="6">No applications yet. Add one above!</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
